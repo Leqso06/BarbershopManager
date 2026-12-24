@@ -9,7 +9,7 @@ public class Client
         
         string cleaned = phoneNumber.Replace(" ", "");
         
-        ArgumentOutOfRangeException.ThrowIfLessThan(cleaned.Length, 9, "phoneNumber.Length");
+        ArgumentOutOfRangeException.ThrowIfLessThan(cleaned.Length, 9, "phoneNumber");
         
         if (!PhoneNumberIsValid(cleaned))
             throw new ArgumentException("Invalid phone number", nameof(phoneNumber));

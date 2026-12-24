@@ -19,9 +19,8 @@ public class BookingService
 
     public IReadOnlyList<Appointment> ListAppointments()
     {
-        IReadOnlyList<Appointment> list = _appointments.Where(appointment => appointment.StartTime >= _timeProvider.GetLocalNow().DateTime).OrderBy(appointment => appointment.StartTime).ToList();
-        
-        return list;
+        var now = _timeProvider.GetLocalNow().DateTime;
+        return _appointments.Where(appointment => appointment.StartTime >= now).OrderBy(appointment => appointment.StartTime).ToList();
     }
 
     public bool CancelAppointment(Appointment appointment)
